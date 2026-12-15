@@ -1,0 +1,12 @@
+import { createGeoJsonAdapter } from './geoJsonAdapter.js'
+
+export const torontoVenuesAdapter = createGeoJsonAdapter({
+  url: `${import.meta.env.BASE_URL}toronto-music.geojson`,
+  idPrefix: 'toronto-venue',
+  source: 'toronto-open-data',
+  type: 'venue',
+  getName: (properties) => properties.NAME,
+  getId: (properties) => properties._id,
+  filter: (properties) =>
+    ['Music Venues', 'Multiuse Venues'].includes(properties.CATEGORY),
+})

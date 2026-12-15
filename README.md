@@ -4,7 +4,7 @@ A small React web app that shows live music venues in London, Ontario on an inte
 
 Built as a practice project with the City of London's open data, React, and Leaflet.
 
-**Live demo:** <https://a-elnajjar.github.io/london-music-map/?v=2>
+**Live demo:** [London](https://a-elnajjar.github.io/london-music-map/) · [Toronto](https://a-elnajjar.github.io/london-music-map/?city=toronto)
 
 ---
 

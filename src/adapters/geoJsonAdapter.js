@@ -1,4 +1,12 @@
-export function createGeoJsonAdapter({ url, idPrefix, source, type, getName, getId }) {
+export function createGeoJsonAdapter({
+  url,
+  idPrefix,
+  source,
+  type,
+  getName,
+  getId,
+  filter = () => true,
+}) {
   return async function () {
     const response = await fetch(url)
     if (!response.ok) {
@@ -13,13 +21,9 @@ export function createGeoJsonAdapter({ url, idPrefix, source, type, getName, get
 
     return data.features.flatMap((feature, index) => {
       const properties = feature.properties ?? {}
-      const coordinates = feature.geometry?.coordinates
+      const coordinates = getPoint(feature.geometry)
 
-      if (
-        feature.geometry?.type !== 'Point' ||
-        !Array.isArray(coordinates) ||
-        coordinates.length < 2
-      ) {
+      if (!filter(properties) || !Array.isArray(coordinates) || coordinates.length < 2) {
         return []
       }
 
@@ -44,4 +48,11 @@ export function createGeoJsonAdapter({ url, idPrefix, source, type, getName, get
       }
     })
   }
+}
+
+// Returns [lng, lat], or null if the geometry isn't a point
+function getPoint(geometry) {
+  if (geometry?.type === 'Point') return geometry.coordinates
+  if (geometry?.type === 'MultiPoint') return geometry.coordinates?.[0]
+  return null
 }
