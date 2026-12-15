@@ -1,69 +1,39 @@
-# AGENTS.md
+# Agent instructions
 
 ## Project
 
-London Live Music & Parking Map: a React app showing live music venues in London, Ontario on a Leaflet map, with nearby City parking. It is a practice project. [README.md](README.md) holds the full spec: features by version, data sources, and the acceptance checklist.
+This is a React and Leaflet practice project showing live music venues in London, Ontario, with Toronto as an additional city. See [README.md](README.md) for the current features, data sources, limitations, and roadmap.
 
-## Current state
+## Current implementation
 
-The app is still at the starting stage, with small practice components in `src/`. The map, adapters, hooks and utils described in the README do not exist yet, and Leaflet, React Leaflet and Turf.js are not installed.
+- `src/components/MapView.jsx` selects the city from the `city` URL parameter, fetches places, and renders venue markers on an OpenStreetMap tile layer.
+- `src/adapters/geoJsonAdapter.js` converts GeoJSON features to the shared place shape and swaps `[lng, lat]` to `lat`/`lng`.
+- `src/adapters/londonVenuesAdapter.js` loads London venue data from the City's GeoJSON endpoint.
+- `src/adapters/torontoVenuesAdapter.js` loads `public/toronto-music.geojson` and filters its venue categories.
+- `src/hooks/usePlaces.js` manages the loading, data, and error state.
+- Parking, Turf.js, venue search, and the planned venue list are not implemented.
 
-## Commands
+## Development
 
-The project already exists, so skip `npm create vite` from the README.
+The project already exists; do not run `npm create vite`.
 
-- `npm install`: install dependencies
-- `npm run dev`: start the dev server (usually http://localhost:5173)
-- `npm run build`: production build
-- `npm run lint`: lint with oxlint
-- `npm run preview`: serve the production build
-
-No test runner is set up.
-
-When the map work starts: `npm install leaflet react-leaflet @turf/turf`, and import `leaflet/dist/leaflet.css`.
-
-## Stack
-
-Vite, React 19, plain JavaScript (TypeScript is a Version 3 item). Data fetching uses `fetch`. No API keys or accounts.
-
-## Architecture
-
-Each data source has an adapter that converts its data into one shared shape. Map components only know that shape, so a new source needs a new adapter and no map changes.
-
-```js
-// Place
-{
-  id: string,        // unique, e.g. "london-venue-56"
-  name: string,
-  type: "venue" | "parking",
-  lat: number,
-  lng: number,
-  isFree?: boolean,  // parking only
-  source: string     // e.g. "london-open-data"
-}
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
 ```
 
-Planned layout:
+There is no test runner configured.
 
-- `src/adapters/`: `londonVenuesAdapter.js`, `londonParkingAdapter.js`
-- `src/components/`: `MapView`, `VenueLayer`, `ParkingLayer`, `VenueList`, `SearchBox`
-- `src/hooks/usePlaces.js`
-- `src/utils/nearest.js`: closest parking lot, using Turf.js
+## Conventions and constraints
 
-## Conventions
-
-- One component per file, default export.
-- Component names and filenames are PascalCase and match, with the `.jsx` extension.
-- Show a loading message while fetching and an error message on failure.
-
-## Data gotchas
-
-- GeoJSON coordinates are `[lng, lat]`; Leaflet expects `[lat, lng]`. Swap in the adapter.
-- Venue data was last edited in 2016, so some venues may have closed. Two "Lodge 1205" entries share a location.
-- The parking layer and its fields are not confirmed yet. Inspect the service before writing the adapter.
-- The parking service is not on the open data portal. Check with the City's open data team before publishing.
-- Keep the City of London and OpenStreetMap attribution visible.
-
-## Working with the owner
-
-This is a learning project, and the README states that all logic is written or reviewed by hand. Keep changes small and explain them.
+- Use JavaScript and follow the existing single-quote style.
+- Keep each React component in its own PascalCase `.jsx` file and default-export it.
+- Keep data-source specifics in adapters; map components should consume the shared place shape.
+- Preserve visible City of London data and OpenStreetMap attribution.
+- Keep loading and error states explicit when fetching.
+- GeoJSON coordinates are `[lng, lat]`; Leaflet positions are `[lat, lng]`.
+- Do not implement the parking adapter until the service layer and fields are verified. Confirm permission with the City's open data team before publishing parking data.
+- The Toronto dataset's source and licence have not yet been verified; do not imply otherwise.
+- Keep changes small and explain meaningful implementation choices. This is a learning project.
