@@ -1,0 +1,21 @@
+.venue-bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 20px;
+  background: white;
+  border: 2px solid #333;
+  border-radius: 50%;
+}
+
+/* the little tail under the bubble */
+.venue-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top: 8px solid #333;
+}
