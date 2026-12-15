@@ -56,3 +56,6 @@ function getPoint(geometry) {
   if (geometry?.type === 'MultiPoint') return geometry.coordinates?.[0]
   return null
 }
+
+
+
