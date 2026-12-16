@@ -9,9 +9,11 @@ This is a React and Leaflet practice project showing live music venues in London
 - `src/components/MapView.jsx` selects the city from the `city` URL parameter, fetches places, and renders venue markers on an OpenStreetMap tile layer.
 - `src/adapters/geoJsonAdapter.js` converts GeoJSON features to the shared place shape and swaps `[lng, lat]` to `lat`/`lng`.
 - `src/adapters/londonVenuesAdapter.js` loads London venue data from the City's GeoJSON endpoint.
+- `src/adapters/londonParkingAdapter.js` loads bundled London municipal parking-lot polygons and markers.
 - `src/adapters/torontoVenuesAdapter.js` loads `public/toronto-music.geojson` and filters its venue categories.
 - `src/hooks/usePlaces.js` manages the loading, data, and error state.
-- Parking, Turf.js, venue search, and the planned venue list are not implemented.
+- `src/utils/nearest.js` uses Turf.js to estimate the nearest London parking lot for each venue.
+- Venue search and the planned venue list are not implemented.
 
 ## Development
 
@@ -34,6 +36,6 @@ There is no test runner configured.
 - Preserve visible City of London data and OpenStreetMap attribution.
 - Keep loading and error states explicit when fetching.
 - GeoJSON coordinates are `[lng, lat]`; Leaflet positions are `[lat, lng]`.
-- Do not implement the parking adapter until the service layer and fields are verified. Confirm permission with the City's open data team before publishing parking data.
+- Treat the bundled London parking GeoJSON as unverified; do not add live availability or pricing until the source and fields are confirmed. Confirm permission with the City's open data team before redistribution or publication.
 - The Toronto dataset's source and licence have not yet been verified; do not imply otherwise.
 - Keep changes small and explain meaningful implementation choices. This is a learning project.

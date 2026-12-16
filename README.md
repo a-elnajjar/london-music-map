@@ -9,7 +9,8 @@ A React app that displays live music venues on an OpenStreetMap-based map. Londo
 - Interactive Leaflet map with venue markers and name popups
 - Loading and fetch-error messages
 - London venues loaded from the City of London's GeoJSON service
-- London parking boundaries and markers with name popups from a bundled, unverified GeoJSON file
+- London municipal parking-lot boundaries and markers from a bundled GeoJSON file
+- Nearest parking-lot estimates for London venue popups, calculated with Turf.js
 - Toronto venues loaded from a bundled GeoJSON file, filtered to Music Venues and Multiuse Venues
 - City selection through the `city` URL parameter; any value other than `toronto` shows London
 - OpenStreetMap tile and venue-data attribution shown on the map
@@ -25,6 +26,7 @@ Venue search, a synchronized venue list, geolocation, and TypeScript are not imp
 | Map | Leaflet and React Leaflet |
 | Base map tiles | OpenStreetMap |
 | Data fetching | `fetch` |
+| Geospatial calculations | Turf.js |
 | Language | JavaScript |
 | Hosting | GitHub Pages |
 
@@ -49,9 +51,11 @@ No API keys are needed.
 
 ### Parking
 
-The app currently displays bundled parking data, but its source, service layer, and fields have not been verified. The City parking service is <https://maps.london.ca/server/rest/services/Parking/MapServer>. Confirm the data and permission with the City's open data team before publishing it.
-
-The City lists time-limited free parking information at <https://london.ca/parking-lot-information>. Parking rules can change; verify current details before displaying them.
+- London parking lots are bundled at `public/london-parking-lots.geojson`.
+- The adapter renders polygon boundaries and a marker at the center of each lot.
+- The app calculates a straight-line nearest-lot estimate from each London venue and displays the approximate distance in metres.
+- Parking availability and pricing are not verified or included. The City's parking information is at <https://london.ca/parking-lot-information>.
+- Confirm permission and the data source/licence with the City's open data team before redistribution or publication.
 
 ## Architecture
 
@@ -61,7 +65,7 @@ Each city's GeoJSON adapter converts its data into a shared place shape. The map
 City data (GeoJSON)
         |
         v
-City adapter -> usePlaces -> MapView
+City adapter -> usePlaces -> MapView -> nearestParking (Turf.js)
         |
         v
 Shared Place objects
@@ -74,7 +78,7 @@ Shared Place objects
   type: "venue" | "parking",
   lat: number,
   lng: number,
-  isFree?: boolean, // planned for parking
+  polygon?: Array<Array<[number, number]>>,
   source: string
 }
 ```
@@ -88,15 +92,19 @@ src/
   adapters/
     geoJsonAdapter.js
     londonVenuesAdapter.js
+    londonParkingAdapter.js
     torontoVenuesAdapter.js
   components/
     MapView.jsx
     MapView.css
   hooks/
     usePlaces.js
+  utils/
+    nearest.js
   App.jsx
   main.jsx
 public/
+  london-parking-lots.geojson
   toronto-music.geojson
 ```
 
@@ -122,9 +130,9 @@ Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
 ## Roadmap
 
 - [ ] Confirm the Toronto dataset's source and licence
-- [ ] Inspect and confirm the City parking service's layer, fields, and permission to use
-- [ ] Add parking markers and free-parking details once the source is verified
-- [ ] Add layer toggles and nearest-parking details
+- [ ] Confirm the London parking dataset's source, licence, and permission to redistribute
+- [ ] Add live parking availability or pricing only after its fields are verified
+- [ ] Add layer toggles
 - [ ] Add venue search, a synchronized venue list, and a “near me” action
 - [ ] Improve the mobile layout
 - [ ] Consider TypeScript after the JavaScript version is established
@@ -133,6 +141,7 @@ Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
 
 - London venue data: City of London Open Data, used subject to its Terms of Use. This project is not affiliated with or endorsed by the City of London.
 - Map tiles: © OpenStreetMap contributors.
+- London parking data: source and permission require confirmation before redistribution or publication.
 - Toronto dataset attribution and licence still need verification.
 
 ## AI use
