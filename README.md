@@ -9,11 +9,12 @@ A React app that displays live music venues on an OpenStreetMap-based map. Londo
 - Interactive Leaflet map with venue markers and name popups
 - Loading and fetch-error messages
 - London venues loaded from the City of London's GeoJSON service
+- London parking boundaries and markers with name popups from a bundled, unverified GeoJSON file
 - Toronto venues loaded from a bundled GeoJSON file, filtered to Music Venues and Multiuse Venues
 - City selection through the `city` URL parameter; any value other than `toronto` shows London
 - OpenStreetMap tile and venue-data attribution shown on the map
 
-Parking, venue search, a synchronized venue list, geolocation, and TypeScript are not implemented yet.
+Venue search, a synchronized venue list, geolocation, and TypeScript are not implemented yet.
 
 ## Tech stack
 
@@ -46,9 +47,9 @@ No API keys are needed.
 - The adapter includes records in the `Music Venues` and `Multiuse Venues` categories.
 - Confirm and document the dataset's source and licence before redistribution or publication.
 
-### Parking (planned)
+### Parking
 
-The City parking service is <https://maps.london.ca/server/rest/services/Parking/MapServer>. The relevant layer and fields have not been confirmed. Inspect the service and confirm permission with the City's open data team before building or publishing a parking adapter.
+The app currently displays bundled parking data, but its source, service layer, and fields have not been verified. The City parking service is <https://maps.london.ca/server/rest/services/Parking/MapServer>. Confirm the data and permission with the City's open data team before publishing it.
 
 The City lists time-limited free parking information at <https://london.ca/parking-lot-information>. Parking rules can change; verify current details before displaying them.
 
