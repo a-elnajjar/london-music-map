@@ -5,12 +5,11 @@ import 'leaflet/dist/leaflet.css'
 import { torontoVenuesAdapter } from '../adapters/torontoVenuesAdapter.js'
 import { londonVenuesAdapter } from '../adapters/londonVenuesAdapter.js'
 import { londonParkingAdapter } from '../adapters/londonParkingAdapter.js'
+import { torontoParkingAdapter } from '../adapters/torontoParkingAdapter.js'
 import { usePlaces } from '../hooks/usePlaces.js'
 import { nearestParking } from '../utils/nearest.js'
 import './MapView.css'
 
-// Module level so the reference stays stable between renders
-const noParkingAdapter = async () => []
 
 const parkingStyle = { color: '#1d4ed8', weight: 2, fillColor: '#3b82f6', fillOpacity: 0.35 }
 
@@ -40,7 +39,7 @@ function MapView() {
 
   if (city === 'toronto') {
     adapter = torontoVenuesAdapter
-    parkingAdapter = noParkingAdapter
+    parkingAdapter = torontoParkingAdapter
     center = [43.6532, -79.3832]
     cityName = 'Toronto'
   } else {
@@ -62,7 +61,7 @@ function MapView() {
       <MapContainer center={center} zoom={13} style={{ height: '100vh' }}>
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution={`&copy; OpenStreetMap contributors | Venue and parking data: City of ${cityName}`}
+          attribution={`&copy; OpenStreetMap contributors | Venue data: City of ${cityName}`}
         />
         {venues.places.map((place) => {
           const nearest = nearestParking(place, parking.places)
