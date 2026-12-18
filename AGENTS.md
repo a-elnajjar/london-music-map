@@ -6,14 +6,14 @@ This is a React and Leaflet practice project showing live music venues in London
 
 ## Current implementation
 
-- `src/components/MapView.jsx` selects the city from the `city` URL parameter, fetches places, and renders venue markers on an OpenStreetMap tile layer.
+- `src/components/MapView.jsx` selects Toronto only when the `city` URL parameter is `toronto` (otherwise London), fetches places, and renders the map, markers, and popups on an OpenStreetMap tile layer.
 - `src/adapters/geoJsonAdapter.js` converts GeoJSON features to the shared place shape and swaps `[lng, lat]` to `lat`/`lng`.
 - `src/adapters/londonVenuesAdapter.js` loads London venue data from the City's GeoJSON endpoint.
-- `src/adapters/londonParkingAdapter.js` loads bundled London municipal parking-lot polygons and markers.
-- `src/adapters/torontoVenuesAdapter.js` loads `public/toronto-music.geojson` and filters its venue categories.
+- `src/adapters/londonParkingAdapter.js` loads bundled London municipal parking-lot polygons and representative markers.
+- `src/adapters/torontoVenuesAdapter.js` loads `public/toronto-music.geojson` and filters to the `Music Venues` and `Multiuse Venues` categories.
 - `src/hooks/usePlaces.js` manages the loading, data, and error state.
-- `src/utils/nearest.js` uses Turf.js to estimate the nearest London parking lot for each venue.
-- Venue search and the planned venue list are not implemented.
+- `src/utils/nearest.js` uses Turf.js to compare each London venue to parking markers and estimate the straight-line distance to the closest one. Polygon marker positions average the outer-ring corners, so this is not a route distance or distance to a lot boundary.
+- Venue search and a synchronized venue list are not implemented.
 
 ## Development
 
