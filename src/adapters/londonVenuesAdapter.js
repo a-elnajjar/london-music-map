@@ -9,5 +9,5 @@ export const londonVenuesAdapter = createGeoJsonAdapter({
   source: 'london-open-data',
   type: 'venue',
   getName: (properties) => properties.Name,
-  getId: (properties) => properties.OBJECTID,
+  getId: (properties) => properties.GIS_ID ?? properties.OBJECTID,
 })
