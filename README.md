@@ -10,7 +10,7 @@ A React app that displays live music venues on an OpenStreetMap-based map. Londo
 - Loading and fetch-error messages
 - London venues loaded from the City of London's GeoJSON service
 - London municipal parking-lot boundaries and markers from a bundled GeoJSON file
-- Nearest parking-lot estimates for London venue popups, calculated with Turf.js
+- London venue popups show the closest parking marker's straight-line distance, calculated with Turf.js
 - Toronto venues loaded from a bundled GeoJSON file, filtered to Music Venues and Multiuse Venues
 - City selection through the `city` URL parameter; any value other than `toronto` shows London
 - OpenStreetMap tile and venue-data attribution shown on the map
@@ -52,8 +52,8 @@ No API keys are needed.
 ### Parking
 
 - London parking lots are bundled at `public/london-parking-lots.geojson`.
-- The adapter renders polygon boundaries and a marker at the center of each lot.
-- The app calculates a straight-line nearest-lot estimate from each London venue and displays the approximate distance in metres.
+- The adapter renders polygon boundaries and a representative marker for each lot. For polygons, the marker position is the average of the outer ring's corners.
+- The app compares each London venue with these representative markers and shows the closest marker's straight-line distance in metres. This is an estimate, not a walking/driving route or distance to the lot boundary.
 - Parking availability and pricing are not verified or included. The City's parking information is at <https://london.ca/parking-lot-information>.
 - Confirm permission and the data source/licence with the City's open data team before redistribution or publication.
 
