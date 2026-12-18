@@ -6,6 +6,7 @@ export function createGeoJsonAdapter({
   getName,
   getId,
   filter = () => true,
+   getExtras = () => ({}),
 }) {
   return async function () {
     const response = await fetch(url)
@@ -48,6 +49,7 @@ export function createGeoJsonAdapter({
         lng,
         ...(polygon && { polygon }),
         source,
+        ...getExtras(properties),
       }
     })
   }

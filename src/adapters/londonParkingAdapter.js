@@ -9,4 +9,5 @@ export const londonParkingAdapter = createGeoJsonAdapter({
   type: 'parking',
   getName: (properties) => properties.name,
   getId: (properties) => properties.id,
+  getExtras: (properties) => ({ access: properties.access, fee: properties.fee })
 })

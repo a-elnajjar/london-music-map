@@ -1,17 +1,14 @@
-import { Fragment } from 'react'
-import { MapContainer, Marker, Polygon, Popup, TileLayer } from 'react-leaflet'
+import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import { divIcon } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { torontoVenuesAdapter } from '../adapters/torontoVenuesAdapter.js'
 import { londonVenuesAdapter } from '../adapters/londonVenuesAdapter.js'
 import { londonParkingAdapter } from '../adapters/londonParkingAdapter.js'
 import { torontoParkingAdapter } from '../adapters/torontoParkingAdapter.js'
+import ParkingLayer from './ParkingLayer.jsx'
 import { usePlaces } from '../hooks/usePlaces.js'
 import { nearestParking } from '../utils/nearest.js'
 import './MapView.css'
-
-
-const parkingStyle = { color: '#1d4ed8', weight: 2, fillColor: '#3b82f6', fillOpacity: 0.35 }
 
 const venueIcon = divIcon({
   className: 'venue-bubble',
@@ -19,14 +16,6 @@ const venueIcon = divIcon({
   iconSize: [36, 36],
   iconAnchor: [18, 44],
   popupAnchor: [0, -44],
-})
-
-const parkingIcon = divIcon({
-  className: 'parking-bubble',
-  html: 'P',
-  iconSize: [30, 30],
-  iconAnchor: [15, 15],
-  popupAnchor: [0, -15],
 })
 
 function MapView() {
@@ -81,18 +70,7 @@ function MapView() {
             </Marker>
           )
         })}
-        {parking.places.map((place) => (
-          <Fragment key={place.id}>
-            {place.polygon && (
-              <Polygon positions={place.polygon} pathOptions={parkingStyle}>
-                <Popup>{place.name}</Popup>
-              </Polygon>
-            )}
-            <Marker position={[place.lat, place.lng]} icon={parkingIcon}>
-              <Popup>{place.name}</Popup>
-            </Marker>
-          </Fragment>
-        ))}
+        <ParkingLayer places={parking.places} />
       </MapContainer>
     </>
   )
