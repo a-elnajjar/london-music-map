@@ -45,17 +45,17 @@ No API keys are needed.
 
 ### Toronto venues
 
-- Bundled in `public/toronto-music.geojson`, so the app does not fetch Toronto data from a remote service.
+- Bundled in `public/data/toronto-music.geojson`, so the app does not fetch Toronto data from a remote service.
 - The adapter includes records in the `Music Venues` and `Multiuse Venues` categories.
 - Confirm and document the dataset's source and licence before redistribution or publication.
 
 ### Parking
 
-- London parking lots are bundled at `public/london-parking-lots.geojson`.
+- London parking comes from OpenStreetMap (`amenity=parking`), bundled as a snapshot at `public/data/london-parking-osm.geojson` (ODbL, © OpenStreetMap contributors), fetched from the Overpass API on 2026-12-18.
+- Most lots are unnamed, and only some have `fee` or `capacity` tags.
 - The adapter renders polygon boundaries and a representative marker for each lot. For polygons, the marker position is the average of the outer ring's corners.
 - The app compares each London venue with these representative markers and shows the closest marker's straight-line distance in metres. This is an estimate, not a walking/driving route or distance to the lot boundary.
 - Parking availability and pricing are not verified or included. The City's parking information is at <https://london.ca/parking-lot-information>.
-- Confirm permission and the data source/licence with the City's open data team before redistribution or publication.
 
 ## Architecture
 
@@ -104,8 +104,9 @@ src/
   App.jsx
   main.jsx
 public/
-  london-parking-lots.geojson
-  toronto-music.geojson
+  data/
+    london-parking-osm.geojson
+    toronto-music.geojson
 ```
 
 ## Getting started
