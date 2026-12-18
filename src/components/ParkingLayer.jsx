@@ -52,9 +52,19 @@ function ParkingLayer({ places }) {
                 <Tooltip sticky>{describe(place)}</Tooltip>
               </Polygon>
             )}
-            <Marker position={[place.lat, place.lng]} icon={getParkingIcon(color)}>
-              <Popup>{describe(place)}</Popup>
-              <Tooltip sticky>{describe(place)}</Tooltip>
+            {/* A lot with a shape shows its text on the shape, so the marker lets the
+                mouse through. That way one hover gives one tooltip, not two. */}
+            <Marker
+              position={[place.lat, place.lng]}
+              icon={getParkingIcon(color)}
+              interactive={!place.polygon}
+            >
+              {!place.polygon && (
+                <>
+                  <Popup>{describe(place)}</Popup>
+                  <Tooltip sticky>{describe(place)}</Tooltip>
+                </>
+              )}
             </Marker>
           </Fragment>
         )
