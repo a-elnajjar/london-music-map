@@ -9,11 +9,11 @@ A React app that displays live music venues on an OpenStreetMap-based map. Londo
 - Interactive Leaflet map with venue markers and name popups
 - Loading and fetch-error messages
 - London venues loaded from the City of London's GeoJSON service
-- London municipal parking-lot boundaries and markers from a bundled GeoJSON file
+- London parking-lot boundaries and markers from a bundled OpenStreetMap snapshot
 - London venue popups show the closest parking marker's straight-line distance, calculated with Turf.js
 - Toronto venues loaded from a bundled GeoJSON file, filtered to Music Venues and Multiuse Venues
 - City selection through the `city` URL parameter; any value other than `toronto` shows London
-- OpenStreetMap tile and venue-data attribution shown on the map
+- OpenStreetMap attribution (map tiles and parking data) and City of London venue-data attribution shown on the map
 
 Venue search, a synchronized venue list, geolocation, and TypeScript are not implemented yet.
 
@@ -51,11 +51,15 @@ No API keys are needed.
 
 ### Parking
 
-- London parking comes from OpenStreetMap (`amenity=parking`), bundled as a snapshot at `public/data/london-parking-osm.geojson` (ODbL, © OpenStreetMap contributors), fetched from the Overpass API on 2026-12-18.
-- Most lots are unnamed, and only some have `fee` or `capacity` tags.
+- Source: OpenStreetMap features tagged `amenity=parking`, inside the box 42.93,-81.35 to 43.03,-81.15 (most of London, Ontario).
+- Bundled as a snapshot at `public/data/london-parking-osm.geojson`, taken from the Overpass API on 2026-12-18. The app does not call Overpass at runtime because the public server is shared, rate-limited, and sometimes unavailable.
+- The snapshot has 2,680 features (2,664 polygons and 16 points), including private and customer-only lots. Only 84 have a name, so most show as “Unnamed parking”.
+- Some features have `fee`, `access`, `parking`, or `capacity` tags. They are saved in the file but not shown, and free versus paid is not known for most lots.
+- The data is crowd-sourced, so it may be incomplete or out of date. It is licensed under the ODbL and requires the “© OpenStreetMap contributors” credit.
+- To refresh the snapshot, re-run an Overpass query for `amenity=parking` in the box above with `out geom tags;`, convert the result to GeoJSON, and replace the file. Overpass rejects requests without a User-Agent (HTTP 406).
 - The adapter renders polygon boundaries and a representative marker for each lot. For polygons, the marker position is the average of the outer ring's corners.
-- The app compares each London venue with these representative markers and shows the closest marker's straight-line distance in metres. This is an estimate, not a walking/driving route or distance to the lot boundary.
-- Parking availability and pricing are not verified or included. The City's parking information is at <https://london.ca/parking-lot-information>.
+- The app compares each London venue with these representative markers and shows the closest marker's straight-line distance in metres. This is an estimate, not a walking/driving route or distance to the lot boundary. Because private lots are included, the closest lot may not be open to the public.
+- Parking availability and pricing are not included. The City's parking information is at <https://london.ca/parking-lot-information>.
 
 ## Architecture
 
@@ -131,7 +135,8 @@ Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
 ## Roadmap
 
 - [ ] Confirm the Toronto dataset's source and licence
-- [ ] Confirm the London parking dataset's source, licence, and permission to redistribute
+- [ ] Filter the parking snapshot to public lots (drop `access=private` and similar) and show `fee` when it is tagged
+- [ ] Add a repeatable script to refresh the parking snapshot
 - [ ] Add live parking availability or pricing only after its fields are verified
 - [ ] Add layer toggles
 - [ ] Add venue search, a synchronized venue list, and a “near me” action
@@ -142,7 +147,7 @@ Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
 
 - London venue data: City of London Open Data, used subject to its Terms of Use. This project is not affiliated with or endorsed by the City of London.
 - Map tiles: © OpenStreetMap contributors.
-- London parking data: source and permission require confirmation before redistribution or publication.
+- London parking data: © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
 - Toronto dataset attribution and licence still need verification.
 
 ## AI use
