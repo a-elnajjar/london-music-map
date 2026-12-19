@@ -149,18 +149,6 @@ npm run preview
 
 Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
 
-## Roadmap
-
-- [ ] Confirm the Toronto dataset's source and licence
-- [ ] Keep “nearest parking” to public and unknown lots, and consider dropping private lots from the snapshots
-- [ ] Include multipolygon parking relations and draw `MultiPolygon` shapes
-- [ ] Add a repeatable script to refresh the parking snapshot
-- [ ] Add live parking availability or pricing only after its fields are verified
-- [ ] Add layer toggles
-- [ ] Add venue search, a synchronized venue list, and a “near me” action
-- [ ] Improve the mobile layout
-- [ ] Consider TypeScript after the JavaScript version is established
-
 ## Attribution
 
 - London venue data: City of London Open Data, used subject to its Terms of Use. This project is not affiliated with or endorsed by the City of London.
