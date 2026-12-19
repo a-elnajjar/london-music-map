@@ -2,8 +2,9 @@ import { Fragment, useState } from 'react'
 import { Marker, Polygon, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import { divIcon } from 'leaflet'
 import ParkingLegend from './ParkingLegend.jsx'
-import { MIN_PARKING_ZOOM } from '../config.js'
 import { getAccessColor, getAccessLabel } from '../utils/parkingAccess.js'
+
+const MIN_PARKING_ZOOM = 15
 
 // One marker icon per colour, built once, since many lots share a colour
 const iconCache = {}

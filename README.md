@@ -14,7 +14,7 @@ A React app that displays live music venues on an OpenStreetMap-based map. Londo
 - Venue popups show the closest parking marker's straight-line distance, calculated with Turf.js
 - Toronto venues loaded from a bundled GeoJSON file, filtered to Music Venues and Multiuse Venues
 - City selection through the `city` URL parameter; any value other than `toronto` shows London
-- OpenStreetMap attribution (map tiles and parking data) and City of London venue-data attribution shown on the map
+- OpenStreetMap attribution (map tiles and parking data) and a city-specific venue-data credit shown on the map
 
 Venue search, a synchronized venue list, geolocation, and TypeScript are not implemented yet.
 
@@ -49,6 +49,7 @@ No API keys are needed.
 - Bundled in `public/data/toronto-music.geojson`, so the app does not fetch Toronto data from a remote service.
 - The City of Toronto's open data server does not send CORS headers, so a browser cannot fetch the dataset directly from this app. Keep it bundled unless you add a proxy.
 - The file looks like the City's “Music Venues, Spaces, Studios & Stores” dataset (“Music Locations - 4326”, listed under the Open Government Licence – Toronto), but this has not been confirmed.
+- The map currently credits Toronto venue data to the City of Toronto, but that credit is not yet verified.
 - The adapter includes records in the `Music Venues` and `Multiuse Venues` categories.
 - Confirm and document the dataset's source and licence before redistribution or publication.
 
@@ -148,6 +149,8 @@ npm run preview
 ```
 
 Leaflet's stylesheet is imported by `src/components/MapView.jsx`.
+
+The GitHub Pages workflow builds and deploys on pushes to `main` or when manually triggered. It does not refresh the parking snapshots; those must be updated separately.
 
 ## Attribution
 
