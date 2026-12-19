@@ -29,6 +29,12 @@
   font-weight: bold;
 }
 
+@media (hover: none) {
+  .parking-tooltip {
+    display: none;
+  }
+}
+
 /* the colour key shown while parking is visible */
 .parking-legend {
   position: absolute;

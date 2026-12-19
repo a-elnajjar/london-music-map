@@ -1,5 +1,5 @@
 import { createGeoJsonAdapter } from './geoJsonAdapter.js'
-
+// Toronto venues data
 export const torontoVenuesAdapter = createGeoJsonAdapter({
   url: `${import.meta.env.BASE_URL}data/toronto-music.geojson`,
   idPrefix: 'toronto-venue',
