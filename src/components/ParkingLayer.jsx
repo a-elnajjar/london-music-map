@@ -48,8 +48,6 @@ function ParkingLayer({ places }) {
                 positions={place.polygon}
                 pathOptions={{ color, weight: 2, fillColor: color, fillOpacity: 0.35 }}
               >
-                <Popup>{describe(place)}</Popup>
-                <Tooltip className="parking-tooltip" sticky>{describe(place)}</Tooltip>
               </Polygon>
             )}
             {/* A lot with a shape shows its text on the shape, so the marker lets the
