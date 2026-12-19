@@ -2,10 +2,8 @@ import { Fragment, useState } from 'react'
 import { Marker, Polygon, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import { divIcon } from 'leaflet'
 import ParkingLegend from './ParkingLegend.jsx'
+import { MIN_PARKING_ZOOM } from '../config.js'
 import { getAccessColor, getAccessLabel } from '../utils/parkingAccess.js'
-
-// The map starts at zoom 13. Parking only appears once the user zooms in to here.
-const MIN_PARKING_ZOOM = 15
 
 // One marker icon per colour, built once, since many lots share a colour
 const iconCache = {}
@@ -48,6 +46,8 @@ function ParkingLayer({ places }) {
                 positions={place.polygon}
                 pathOptions={{ color, weight: 2, fillColor: color, fillOpacity: 0.35 }}
               >
+                <Popup>{describe(place)}</Popup>
+                <Tooltip className="parking-tooltip" sticky>{describe(place)}</Tooltip>
               </Polygon>
             )}
             {/* A lot with a shape shows its text on the shape, so the marker lets the
